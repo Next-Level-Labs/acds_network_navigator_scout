@@ -1,0 +1,23 @@
+AI WEB TOOLS - dialed in (nothing removed, Ask AI and the login/vault code untouched)
+
+Changed files: acds_ai.inc (tool dispatcher + tool list shown to the model), js_ai.h
+(generated; in ironclad_glow also js/ai.js, the source it is built from).
+
+NEW TOOLS
+  forms {}                       list forms and search boxes on the page with their fields
+  search_site {query}            type into the page's own search box and search (YouTube, Google, Wikipedia, shops...)
+  fill_form {form?, fields, submit?}  fill a form by field label/name; select boxes, checkboxes, radios, text
+  click_text {text, nth?}        click the button/link that says "Sign in", "Next", ...
+  press {key, ref?}              Enter, Escape, Tab, arrows, PageUp/Down, Home, End, Space
+  links {filter?}                every link on the page (also off-screen), optionally filtered
+IMPROVED (same names, same arguments)
+  read    on-screen elements come first (results no longer pushed out by menus); shadow-DOM and
+          same-origin iframe elements are seen; duplicate links merged; custom widgets
+          (role=searchbox/combobox/textbox/switch, tabindex) are listed; better labels
+  click   real pointer+mouse sequence then click; tells the model if something covers the target
+  type    submit now clicks the real Search/Go button, else Enter, else submits the form - never two of them
+  select  partial option names work; lists the options when none matches
+  after a click/type/search the page is read again after 2.2 s (was 1.4 s) so single-page sites
+  (YouTube etc.) have rendered their results.
+Safety model unchanged: new action tools need Interact permission on the site (same approval prompt),
+password/hidden/file fields still refused, page text still untrusted.
